@@ -1,0 +1,24 @@
+{
+  "name": "jptype",
+  "version": "1.0.0",
+  "description": "一个本地个人使用的日语打字练习网页项目，功能参考 flowtype.ai 的练习体验。普通用户通过网页表单添加文章，不需要手写 JSON。",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --test",
+    "build:reading": "echo \"reading engine browser assets are stored in vendor/\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "axios": "^1.18.1",
+    "google-translate-open-api": "^1.3.7",
+    "jsdom": "^29.1.1",
+    "kuroshiro": "^1.2.0",
+    "kuroshiro-analyzer-kuromoji": "^1.1.0",
+    "node-edge-tts": "^1.2.10",
+    "wanakana": "^5.3.1"
+  }
+}

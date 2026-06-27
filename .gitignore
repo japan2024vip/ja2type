@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Local app data
+data/*.sqlite
+data/*.sqlite-*
+data/*.db
+data/*.db-*
+data/*.json
+!data/.gitkeep
+
+# Optional local speech assets
+model-ja/
+vendor/python-vosk/
+
+# Local notes and environment
+PROJECT_NOTES.md
+.superpowers/
+.env
+.env.*
+
+# OS/editor files
+.DS_Store
+._*
+
+# Logs and temporary output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp

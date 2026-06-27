@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JATyping 本地日语打字练习</title>
+    <link rel="stylesheet" href="./styles.css?v=20260627aa" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">JA</div>
+          <div>
+            <h1>JATyping</h1>
+            <p>本地日语打字训练</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item" data-view="practice" type="button">
+            <span>练习</span>
+          </button>
+          <button class="nav-item active" data-view="courses" type="button">
+            <span>课程</span>
+          </button>
+          <button class="nav-item" data-view="stats" type="button">
+            <span>统计</span>
+          </button>
+          <button class="nav-item" data-view="settings" type="button">
+            <span>数据</span>
+          </button>
+        </nav>
+
+        <section class="quick-stats" aria-label="快速统计">
+          <div>
+            <span class="label">今日练习</span>
+            <strong id="todayMinutes">0 分钟</strong>
+          </div>
+          <div>
+            <span class="label">平均速度</span>
+            <strong id="avgSpeed">0 字/分钟</strong>
+          </div>
+          <div>
+            <span class="label">准确率</span>
+            <strong id="avgAccuracy">0%</strong>
+          </div>
+        </section>
+        <button class="language-toggle" id="languageToggle" type="button" title="语言" aria-label="语言">
+          <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3a12 12 0 0 1 0 18"></path>
+            <path d="M12 3a12 12 0 0 0 0 18"></path>
+          </svg>
+          <span id="languageCode">中</span>
+        </button>
+      </aside>
+
+      <section class="main-content">
+        <section class="topbar" id="mainTopbar" hidden>
+          <div>
+            <p class="eyebrow"></p>
+            <h2 id="viewTitle"></h2>
+          </div>
+        </section>
+
+        <div class="view-stack">
+          <section class="view" id="practiceView" aria-label="练习">
+            <section class="typing-panel">
+              <div class="typing-header">
+                <div>
+                  <p class="eyebrow" id="selectedMeta">未选择</p>
+                  <h3 id="selectedTitle">请先在课程页选择文章</h3>
+                </div>
+                <div class="typing-actions">
+                  <button class="icon-button" id="readCurrentPractice" type="button" title="朗读" aria-label="朗读">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+                      <path d="M16 9.5a4 4 0 0 1 0 5"></path>
+                      <path d="M18.5 7a7 7 0 0 1 0 10"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="speechPractice" type="button" title="语音输入" aria-label="语音输入">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3z"></path>
+                      <path d="M5 11a7 7 0 0 0 14 0"></path>
+                      <path d="M12 18v3"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="togglePracticeOptions" type="button" title="条件" aria-label="条件">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 7h16"></path>
+                      <path d="M7 12h10"></path>
+                      <path d="M10 17h4"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="togglePracticeStats" type="button" title="统计" aria-label="统计">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19V5"></path>
+                      <path d="M4 19h16"></path>
+                      <path d="M8 16v-5"></path>
+                      <path d="M13 16V8"></path>
+                      <path d="M18 16v-9"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="restartPractice" type="button" title="重来" aria-label="重来">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                      <path d="M3 4v6h6"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="closePractice" type="button" title="关闭" aria-label="关闭">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M18 6L6 18"></path>
+                      <path d="M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                  <button class="icon-button primary-icon-button" id="finishPractice" type="button" title="完成" aria-label="完成">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="practice-popover options-popover" id="practiceOptionsPanel" hidden>
+                <label class="option-field">
+                  <span>练习方式</span>
+                  <select id="practiceMode" aria-label="练习方式">
+                    <option value="romaji" selected>罗马音练习</option>
+                    <option value="normal">常规练习</option>
+                  </select>
+                </label>
+                <label class="option-field">
+                  <span>注音类型</span>
+                  <select id="annotationMode">
+                    <option value="hiragana">平假名</option>
+                    <option value="katakana">片假名</option>
+                    <option value="romaji">罗马字</option>
+                  </select>
+                </label>
+                <div class="translation-options" aria-label="翻译语言">
+                  <span>翻译语言</span>
+                  <label class="toggle-row"><input class="translation-toggle" type="checkbox" value="en" /> 英语</label>
+                  <label class="toggle-row"><input class="translation-toggle" type="checkbox" value="zh-CN" /> 简体中文</label>
+                </div>
+                <div class="hide-options" aria-label="隐藏显示">
+                  <span>隐藏显示</span>
+                  <label class="toggle-row"><input id="hideOriginalToggle" type="checkbox" /> 隐藏原文</label>
+                  <label class="toggle-row"><input id="hideReadingToggle" type="checkbox" /> 隐藏注音</label>
+                  <label class="toggle-row"><input id="hideRomajiToggle" type="checkbox" /> 隐藏罗马音</label>
+                </div>
+                <label class="toggle-row"><input id="soundToggle" type="checkbox" /> 按键音</label>
+                <label class="toggle-row"><input id="autoReadToggle" type="checkbox" /> 自动朗读</label>
+                <label class="option-field">
+                  <span>朗读声音</span>
+                  <select id="readVoiceMode">
+                    <option value="female">女声</option>
+                    <option value="male">男声</option>
+                  </select>
+                </label>
+                <label class="option-field">
+                  <span>朗读语速</span>
+                  <input id="readSpeed" type="range" min="0.6" max="1.4" step="0.1" value="1" />
+                </label>
+              </div>
+
+              <div class="practice-popover stats-popover" id="practiceStatsPanel" hidden>
+                <div class="metric-grid">
+                  <div><span class="label">速度</span><strong id="liveSpeed">0 字/分钟</strong></div>
+                  <div><span class="label">准确率</span><strong id="liveAccuracy">0%</strong></div>
+                  <div><span class="label">进度</span><strong id="liveProgress">0%</strong></div>
+                  <div><span class="label">用时</span><strong id="liveTime">0 秒</strong></div>
+                </div>
+              </div>
+
+              <div class="practice-lesson-nav" aria-label="课程切换">
+                <button class="icon-button" id="prevLessonPractice" type="button" title="上一节" aria-label="上一节">
+                  <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+                </button>
+                <button class="icon-button" id="nextLessonPractice" type="button" title="下一节" aria-label="下一节">
+                  <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+              <div class="practice-sentence-nav" aria-label="句子切换">
+                <button class="icon-button" id="prevSentencePractice" type="button" title="上一句" aria-label="上一句">
+                  <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                </button>
+                <button class="icon-button" id="nextSentencePractice" type="button" title="下一句" aria-label="下一句">
+                  <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+
+              <div class="text-display" id="textDisplay" aria-label="待输入文本">
+                <div class="translation-panel" id="translationPanel" aria-label="原文翻译" hidden>
+                  <div id="translationItems"></div>
+                </div>
+              </div>
+              <div class="romaji-guide" id="romajiGuide" aria-label="罗马音输入目标" hidden></div>
+              <textarea id="typingInput" spellcheck="false" autocomplete="off" placeholder="在这里输入..." aria-label="打字输入框"></textarea>
+              <p class="hint" id="practiceHint">支持假名、汉字、标点逐字符比对。输入开始后自动计时。</p>
+
+              <div class="practice-complete-overlay" id="practiceCompleteOverlay" hidden>
+                <section class="practice-complete-dialog" role="dialog" aria-modal="true" aria-labelledby="practiceCompleteTitle">
+                  <p class="eyebrow">Complete</p>
+                  <h3 id="practiceCompleteTitle">已完成练习</h3>
+                  <p class="hint">这篇课程已经完成。可以马上再练一次，或完成后关闭离开。</p>
+                  <div class="form-actions">
+                    <button class="secondary-button" id="practiceAgain" type="button">再练一次</button>
+                    <button class="primary-button" id="completePracticeExit" type="button">完成</button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="speech-dialog-overlay" id="speechDialogOverlay" hidden>
+                <section class="speech-dialog" role="dialog" aria-modal="true" aria-labelledby="speechDialogTitle">
+                  <div class="panel-header">
+                    <div>
+                      <p class="eyebrow">Speech</p>
+                      <h3 id="speechDialogTitle">语音输入</h3>
+                    </div>
+                  </div>
+                  <p class="hint" id="speechDialogStatus">点击重新录音开始识别。</p>
+                  <textarea id="speechTranscript" spellcheck="false" placeholder="识别出的日文会显示在这里，可以手动修改。"></textarea>
+                  <div class="form-actions">
+                    <button class="secondary-button" id="speechRetry" type="button">重新录音</button>
+                    <button class="secondary-button" id="speechCancel" type="button">取消</button>
+                    <button class="primary-button" id="speechApply" type="button">匹配练习</button>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="statsView" aria-label="统计">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Stats</p>
+                  <h3 id="statsHeading">学习统计</h3>
+                </div>
+                <button class="secondary-button" id="clearStats" type="button">清空统计</button>
+              </div>
+              <div class="stats-cards" id="statsCards"></div>
+              <table>
+                <tbody id="historyTable"></tbody>
+              </table>
+            </section>
+          </section>
+
+          <section class="view" id="settingsView" aria-label="数据">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Storage</p>
+                  <h3 id="settingsHeading">本地数据管理</h3>
+                </div>
+              </div>
+              <p class="hint" id="fileStatus">未连接本地文件。</p>
+              <div class="data-actions">
+                <button class="secondary-button" id="openDataFile" type="button">打开数据文件</button>
+                <button class="secondary-button" id="saveDataFile" type="button">保存到当前文件</button>
+                <button class="secondary-button" id="saveDataAs" type="button">另存为</button>
+                <button class="secondary-button" id="resetSeed" type="button">恢复示例数据</button>
+                <button class="secondary-button" id="exportData" type="button">下载备份文件</button>
+                <label class="file-button">
+                  导入备份文件
+                  <input id="importData" type="file" accept="application/json" />
+                </label>
+                <button class="secondary-button" id="exportText" type="button">导出文章文本</button>
+                <label class="file-button">
+                  导入文章文本
+                  <input id="importText" type="file" accept=".txt,text/plain" />
+                </label>
+              </div>
+              <p class="hint">普通用户建议用「新建文章」表单维护标题和正文。备份文件是程序使用的完整数据；文章文本文件适合人工编辑。</p>
+              <details class="storage-details">
+                <summary>查看内部备份内容</summary>
+                <pre id="storagePreview"></pre>
+              </details>
+            </section>
+          </section>
+
+          <section class="view active" id="coursesView" aria-label="课程">
+            <section class="management-layout">
+              <section class="library-panel">
+                <div class="library-toolbar">
+                  <label>
+                    <span>搜索</span>
+                    <input id="courseSearch" type="search" placeholder="标题、正文或标签" />
+                  </label>
+                  <div class="library-count" id="courseCount">0 篇</div>
+                  <button class="icon-button primary-icon-button" id="newLesson" type="button" title="新建文章" aria-label="新建文章">
+                    <svg class="practice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14"></path>
+                      <path d="M5 12h14"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="lesson-list" id="lessonList"></div>
+                <div class="course-board" id="courseBoard"></div>
+              </section>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <div class="lesson-editor-overlay" id="lessonEditorOverlay" hidden>
+        <section class="panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+          <div class="panel-header editor-header">
+            <div>
+              <p class="eyebrow">Editor</p>
+              <h3 id="editorTitle">添加文本练习</h3>
+            </div>
+            <div class="editor-header-actions">
+              <button class="secondary-button" id="practiceCurrentLesson" type="button" hidden>我要练习</button>
+              <button class="secondary-button" id="closeLessonEditor" type="button">关闭</button>
+              <button class="primary-button" id="saveAndCloseLesson" type="submit" form="lessonForm">保存并关闭</button>
+            </div>
+          </div>
+          <form id="lessonForm">
+            <input type="hidden" id="lessonId" />
+            <div class="url-import-box">
+              <label>
+                网页链接
+                <input id="lessonSourceUrl" type="url" placeholder="https://example.com/article" />
+              </label>
+              <button class="secondary-button" id="importUrl" type="button">获取正文</button>
+              <p class="hint" id="importUrlStatus">从网页链接提取正文后，会自动填入标题和正文。</p>
+            </div>
+            <div class="editor-fields">
+              <label>
+                标题
+                <input id="lessonTitle" required maxlength="80" placeholder="例：便利店での会話" />
+              </label>
+              <label>
+                标签
+                <input id="lessonTags" placeholder="日常, 新闻, 商务" />
+              </label>
+            </div>
+            <label>
+              正文
+              <textarea id="lessonText" required minlength="5" placeholder="输入要练习的日语文章..."></textarea>
+            </label>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="./vendor/kuroshiro.min.js?v=20260626aj"></script>
+    <script src="./vendor/kuroshiro-analyzer-kuromoji.min.js?v=20260626aj"></script>
+    <script src="./vendor/wanakana.min.js?v=20260626aj"></script>
+    <script src="./vendor/reading-engine.js?v=20260626aj"></script>
+    <script src="./app.js?v=20260627q"></script>
+  </body>
+</html>
